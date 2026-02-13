@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Kiss Day 💋</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  overflow:hidden;
+  text-align:center;
+  color:white;
+}
+
+.container{
+  max-width:650px;
+  animation:fadeIn 2s ease;
+}
+
+h1{
+  font-size:2.8em;
+}
+
+p{
+  font-size:18px;
+  line-height:1.6;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  cursor:pointer;
+  background:white;
+  color:#ff4b7d;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+.result{
+  margin-top:20px;
+  font-size:20px;
+  font-weight:bold;
+  opacity:0;
+  transition:1s;
+}
+
+/* floating hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:20px;
+  animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0); opacity:1;}
+  to{transform:translateY(-110vh); opacity:0;}
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* kiss rain */
+.kiss{
+  position:absolute;
+  top:-30px;
+  font-size:26px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+    opacity:0.9;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Happy Kiss Day 💋</h1>
+
+  <p>
+    A kiss from you feels like magic.  
+    The moment your lips touch my forehead or my cheek,  
+    all the stress, worries, and noise of the world quietly fade away.  
+    Your presence is sweet, comforting, and warm…  
+    like the most delicious chocolate and the calmest peace at once.  
+    In that moment, everything feels right. ❤️
+  </p>
+
+  <button onclick="sendKiss()">Send a Kiss 💋</button>
+
+  <div class="result" id="result">
+    A soft kiss filled with love, just for you 💋❤️
+  </div>
+</div>
+
+<script>
+function sendKiss(){
+  document.getElementById("result").style.opacity="1";
+
+  // Kiss emoji rain
+  for(let i=0;i<35;i++){
+    let kiss=document.createElement("div");
+    kiss.classList.add("kiss");
+    kiss.innerHTML="💋";
+    kiss.style.left=Math.random()*100+"vw";
+    kiss.style.animationDuration=(Math.random()*3+2)+"s";
+    kiss.style.fontSize=(Math.random()*20+20)+"px";
+    document.body.appendChild(kiss);
+
+    setTimeout(()=>{kiss.remove();},5000);
+  }
+}
+
+/* floating hearts background */
+setInterval(()=>{
+  let heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+15)+"px";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{heart.remove();},6000);
+},500);
+</script>
+
+</body>
+</html>
